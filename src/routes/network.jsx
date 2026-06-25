@@ -1,0 +1,7 @@
+import { Outlet, createFileRoute } from "@tanstack/react-router";
+export const Route = createFileRoute("/network")({
+    component: NetworkLayout,
+});
+function NetworkLayout() {
+    return <Outlet />;
+}
