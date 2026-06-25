@@ -1,14 +1,16 @@
-import { useRouter } from "@tanstack/react-router";
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useClientCheck } from "#/hooks/useClientCheck";
 import { useRecentSearches } from "#/hooks/useRecentSearches";
-import { Route } from "#/routes/client-check";
 import { ClientResultDrawer } from "#/components/client-check/ClientResultDrawer";
 import { ClientSearchBar } from "#/components/client-check/ClientSearchBar";
 import { RecentSearches } from "#/components/client-check/RecentSearches";
 
 export function ClientCheckPage() {
-    const { email: initialEmail } = Route.useSearch();
+    const searchParams = useSearchParams();
+    const initialEmail = searchParams.get("email") || "";
     const router = useRouter();
     const [searchedEmail, setSearchedEmail] = useState(initialEmail);
     const [inputValue, setInputValue] = useState(initialEmail);
@@ -33,7 +35,7 @@ export function ClientCheckPage() {
         if (!isOpen) {
             if (initialEmail) {
                 // came from header search — go back to previous page after animation
-                closeTimer.current = setTimeout(() => router.history.back(), 300);
+                closeTimer.current = setTimeout(() => router.back(), 300);
             }
             else {
                 // on the page directly — just reset state

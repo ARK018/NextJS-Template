@@ -1,4 +1,7 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { LogOut, User } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, } from "react";
 import { useCases } from "#/hooks/useCases";
@@ -21,7 +24,7 @@ export function Header() {
     const [searchValue, setSearchValue] = useState("");
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
-    const navigate = useNavigate();
+    const router = useRouter();
     const { recents } = useRecentSearches();
     const { data: cases } = useCases();
     const listboxId = useId();
@@ -55,7 +58,7 @@ export function Header() {
         setDropdownOpen(false);
         setActiveIndex(-1);
         setSearchValue(email);
-        navigate({ to: "/client-check", search: { email: email.trim() } });
+        router.push(`/client-check?email=${encodeURIComponent(email.trim())}`);
     }
     function handleSearch(e) {
         e.preventDefault();
@@ -175,7 +178,7 @@ export function Header() {
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end" className="w-40">
 							<DropdownMenuItem asChild>
-								<Link to="/profile" className="flex items-center gap-2">
+								<Link href="/profile" className="flex items-center gap-2">
 									<User className="size-4"/>
 									Profile
 								</Link>

@@ -1,4 +1,7 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { getVerificationState, isVerified } from "#/lib/auth";
 import { FeedbackDialog } from "./FeedbackDialog";
@@ -26,18 +29,25 @@ export function Sidebar() {
     const [wizardOpen, setWizardOpen] = useState(false);
     const verified = useSyncExternalStore(subscribe, isVerified);
     const verificationStep = getVerificationState().step;
+    const pathname = usePathname();
+
     return (<aside className="h-screen sticky top-0 flex flex-col bg-surface-3 border-r border-ink-1/6">
 			{/* Logo */}
-			<Link to="/insights" className="px-6 py-4">
+			<Link href="/insights" className="px-6 py-4">
 				<IconLogo className="h-[22px] w-auto text-ink-1 flex-shrink-0"/>
 			</Link>
 
 			{/* Main nav */}
 			<nav className="flex-1 px-4 mt-10 flex flex-col gap-0.5">
-				{navItems.map(({ label, to, icon: Icon }) => (<Link key={to} to={to} className={NAV_ITEM_CLASS} activeProps={{ className: "bg-ink-1/4" }}>
-						<Icon className="size-5 shrink-0 text-ink-1/50"/>
-						{label}
-					</Link>))}
+				{navItems.map(({ label, to, icon: Icon }) => {
+					const isActive = pathname === to;
+					return (
+						<Link key={to} href={to} className={`${NAV_ITEM_CLASS} ${isActive ? "bg-ink-1/4" : ""}`}>
+							<Icon className="size-5 shrink-0 text-ink-1/50"/>
+							{label}
+						</Link>
+					);
+				})}
 
 				{/* Network section */}
 				<div className="mt-4 flex flex-col gap-0.5">
@@ -45,9 +55,14 @@ export function Sidebar() {
 						<IconNetwork className="size-5 shrink-0 text-ink-1/50"/>
 						<span className="text-sm font-medium text-ink-1/50">Network</span>
 					</div>
-					{networkSubItems.map(({ label, to }) => (<Link key={to} to={to} className={`${NAV_ITEM_CLASS} pl-10`} activeProps={{ className: "bg-ink-1/4" }}>
-							{label}
-						</Link>))}
+					{networkSubItems.map(({ label, to }) => {
+						const isActive = pathname === to;
+						return (
+							<Link key={to} href={to} className={`${NAV_ITEM_CLASS} pl-10 ${isActive ? "bg-ink-1/4" : ""}`}>
+								{label}
+							</Link>
+						);
+					})}
 				</div>
 			</nav>
 
